@@ -1,0 +1,33 @@
+PROPOSED PROPERTY GRAPH DATA DICTIONARY
+
+1. NODE: Transaction
+Unique key: txId
+Properties:
+- txId: Unique transaction identifier
+- time_step: Transaction time period
+- class: Transaction label (1, 2, unknown)
+- feature_001 onwards: Numerical transaction features
+
+2. RELATIONSHIP: TRANSFER
+Direction: Source Transaction -> Target Transaction
+Properties:
+- source_txId: Source transaction identifier
+- target_txId: Target transaction identifier
+
+3. DATASET MAPPING
+- features_part files: Transaction node properties
+- elliptic_txs_classes: Transaction class labels
+- elliptic_txs_edgelist: Transaction relationships
+
+Feature structure detected: 167 columns (txId + time_step + 165 features).
+
+4. VALIDATION RESULTS
+Unique feature transaction IDs: 203769
+Unique class transaction IDs: 203769
+Unique edge source IDs: 166345
+Unique edge target IDs: 148447
+Feature IDs without class records: 0
+Class IDs without feature records: 0
+Edge sources missing from feature files: 0
+Edge targets missing from feature files: 0
+Class distribution: {'unknown': 157205, '2': 42019, '1': 4545}
